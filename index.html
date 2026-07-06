@@ -173,7 +173,7 @@
       </form>
       <div class="success" id="successMsg">
         <div class="big">תודה על הפנייה! 🏠</div>
-        <div class="small">קיבלנו את הפרטים — ניצור איתכם קשר בתוך 24 שעות</div>
+        <div class="small">קיבלנו את הפרטים — עוד רגע נעבור לפרטי הנכס...</div>
       </div>
     </div>
 
@@ -262,9 +262,20 @@
       body: JSON.stringify(payload)
     }).then(function(res){
       if(!res.ok) throw new Error('bad status');
+      try {
+        sessionStorage.setItem('wbd_s1', JSON.stringify({
+          n: payload.data['field:first_name'],
+          p: payload.data['field:phone_37de'],
+          e: payload.data['field:email'],
+          a: payload.data['field:form_field_2'],
+          g: clickId
+        }));
+      } catch(err){}
       form.style.display = 'none';
       document.getElementById('successMsg').style.display = 'block';
       trackConversion('J_biCO2VtM8aEPHT6OE-'); /* Lead Form Submit */
+      /* Step 2: property details on a separate page; give the conversion beacon a moment */
+      setTimeout(function(){ location.href = '/step2/'; }, 700);
     }).catch(function(){
       btn.disabled = false; btn.textContent = 'קבלו הצעה עכשיו';
       document.getElementById('errMsg').style.display = 'block';
