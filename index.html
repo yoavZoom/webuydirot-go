@@ -208,7 +208,7 @@
 </div>
 
 <footer>
-  <p>We Buy Dirot · המלאכה 3 תל אביב · <a href="tel:0545025029">054-502-5029</a> · info@webuydirot.co.il · <a href="https://www.webuydirot.co.il">webuydirot.co.il</a></p>
+  <p>We Buy Dirot · המלאכה 3 תל אביב · <a href="tel:0545025029">054-502-5029</a> · <a href="mailto:info@webuydirot.co.il">info@webuydirot.co.il</a> · <a href="https://www.webuydirot.co.il">webuydirot.co.il</a></p>
 </footer>
 
 <script>
@@ -216,6 +216,18 @@
   var WEBHOOK = 'https://hook.eu2.make.com/rcq17aw9kbgchotstopn8c6xggks5843';
   var params = new URLSearchParams(location.search);
   var clickId = params.get('gclid') || params.get('wbraid') || params.get('gbraid') || '';
+
+  function trackConversion(label){
+    if (typeof gtag === 'function') {
+      gtag('event', 'conversion', {'send_to': 'AW-16848136689/' + label, 'value': 1.0, 'currency': 'ILS'});
+    }
+  }
+  document.querySelectorAll('a[href^="tel:"]').forEach(function(a){
+    a.addEventListener('click', function(){ trackConversion('kpffCOqVtM8aEPHT6OE-'); }); /* Phone Click */
+  });
+  document.querySelectorAll('a[href^="mailto:"]').forEach(function(a){
+    a.addEventListener('click', function(){ trackConversion('NUlpCOeVtM8aEPHT6OE-'); }); /* Email Click */
+  });
 
   document.getElementById('leadForm').addEventListener('submit', function(e){
     e.preventDefault();
@@ -252,9 +264,7 @@
       if(!res.ok) throw new Error('bad status');
       form.style.display = 'none';
       document.getElementById('successMsg').style.display = 'block';
-      /* Google Ads conversion — paste the event snippet label here when available:
-         gtag('event', 'conversion', {'send_to': 'AW-16848136689/XXXXXXXXXXX'}); */
-      if (typeof gtag === 'function') { gtag('event', 'generate_lead', {'send_to': 'AW-16848136689'}); }
+      trackConversion('J_biCO2VtM8aEPHT6OE-'); /* Lead Form Submit */
     }).catch(function(){
       btn.disabled = false; btn.textContent = 'קבלו הצעה עכשיו';
       document.getElementById('errMsg').style.display = 'block';
